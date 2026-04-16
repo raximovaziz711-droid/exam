@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  exambot:
+    build: .
+    image: exam:alpine
+    container_name: exam_con
+    restart: always
+    command: "python3 main.py"
+
+  pg:
+    image: postgres:alpine
+    container_name: exam_db
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: a903507178
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+volumes:
+  pg_data:
